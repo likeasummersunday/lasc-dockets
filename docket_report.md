@@ -1,6 +1,6 @@
 # LASC Active Case Docket Report
 
-**Generated:** Friday, December 11, 2026 at 12:24 AM (Central, approx)
+**Generated:** Saturday, December 12, 2026 at 12:15 AM (Central, approx)
 
 **Ryan Levihn-Coon - Pro Per Plaintiff**
 
@@ -561,18 +561,18 @@ CAMPBELL DOE 1 ROBERT AKA	Defendant
 CAMPBELL DOE 1 ROBERT AKA ROBERT "SOUP" CAMPBELL	Defendant
 DOI ANDREA MARIE CROWL ALIAS ANDI DOI	Cross-Defendant
 DOI GREGORY TOSHIO JR.	Cross-Defendant
-DOI GREGORY TOSHIO JR.	Defendant
 DOI GREGORY TOSHIO JR.	Cross-Complainant
+DOI GREGORY TOSHIO JR.	Defendant
 DONAVAN MONIQUE R.	Attorney for Defendant
 GIRON LENA	Plaintiff
-GIRON LENA	Cross-Complainant
-GIRON LENA	Plaintiff
 GIRON LENA	Cross-Defendant
+GIRON LENA	Plaintiff
+GIRON LENA	Cross-Complainant
 LARINTO MARK ANDREW	Defendant
 LARINTO TYLER VINCENT	Defendant
+LEVIHN-COON RYAN	Plaintiff
+LEVIHN-COON RYAN	Plaintiff
 LEVIHN-COON RYAN	Cross-Defendant
-LEVIHN-COON RYAN	Plaintiff
-LEVIHN-COON RYAN	Plaintiff
 LEVIHN-COON RYAN	Cross-Complainant
 MARK ANDREW LARINTO IN HIS OFFICIAL CAPACITY AS CO-OWNER MANAGING PARTNER AND EMPLOYEE OF SCENIC EXPRESSIONS INC.	Defendant
 SCENIC EXPRESSIONS INC. A CALIFORNIA CORPORATION	Defendant
@@ -765,6 +765,7 @@ PROCEEDINGS HELD
 7/1/2024 08:30 AM	Department 36	Case Management Conference	Held - Continued
 4/15/2024 11:17 AM		Court Order	Held
 REGISTER OF ACTIONS
+12/11/2026	Pursuant to the request of moving party, Hearing on Motion to Compel Further Discovery Responses scheduled for 01/22/2027 at 08:30 AM in Stanley Mosk Courthouse at Department 410 Not Held - Taken Off Calendar by Party on 12/11/2026
 12/10/2026	Conference Meet and Confer scheduled for 01/19/2027 at 10:00 AM in Stanley Mosk Courthouse at Department 410
 11/19/2026	Updated -- Robert Campbell (Doe 1) (Defendant): Last Name changed from Campbell (Doe 3) to Campbell (Doe 1)
 11/18/2026	Substitution of Attorney; Filed by: Gregory Toshio Doi, Jr. (Defendant)
@@ -775,8 +776,8 @@ REGISTER OF ACTIONS
 10/27/2026	Application for Order Extending Time to Serve Defendant Adrian Lexus Siazon (Doe 2) and File Proof of Service; Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff); As to: ADRIAN LEXUS SIAZON [DOE 2] (Defendant)
 10/16/2026	Notice of System Error:Certificates of Service from 10/02/26 - 10/13/26, do not properly reflect the correct electronic service date. The documents were sent on 10/13/26. For any duty to act or respond, this date should be used for computation of time. Issued by: Clerk
 10/12/2026	Answer; Filed by: Mark Andrew Larinto (Defendant); Tyler Vincent Larinto (Defendant); Scenic Expressions, Inc., a California corporation (Defendant); As to: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff)
-10/9/2026	Amended Complaint (3rd); Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff); As to: Mark Andrew Larinto (Defendant); Tyler Vincent Larinto (Defendant); Scenic Expressions, Inc., a California corporation (Defendant) et al.
 10/9/2026	Proof of Service (not Summons and Complaint); Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff); As to: Mark Andrew Larinto (Defendant); Tyler Vincent Larinto (Defendant); Scenic Expressions, Inc., a California corporation (Defendant) et al.
+10/9/2026	Amended Complaint (3rd); Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff); As to: Mark Andrew Larinto (Defendant); Tyler Vincent Larinto (Defendant); Scenic Expressions, Inc., a California corporation (Defendant) et al.
 10/7/2026	Certificate of Mailing for (Court Order:) of 10/07/2026; Filed by: Clerk
 10/7/2026	Minute Order (Court Order:)
 10/7/2026	Clerks Certificate of Service By Electronic Service; Filed by: Clerk; As to: Monique R. Donavan (Attorney); Jennifer Felten (Attorney); Ryan Levihn-Coon (Plaintiff)
@@ -811,12 +812,12 @@ REGISTER OF ACTIONS
 8/26/2026	Minute Order (Ruling on Submitted Matter)
 8/26/2026	Clerks Certificate of Service By Electronic Service; Filed by: Clerk; As to: Monique R. Donavan (Attorney); Jennifer Felten (Attorney)
 8/18/2026	Notice of Ruling; Filed by: Gregory Toshio Doi, Jr. (Defendant)
-8/18/2026	Certificate of Mailing for (Ruling on Submitted Matter) of 08/18/2026; Filed by: Clerk
 8/18/2026	Minute Order (Ruling on Submitted Matter)
+8/18/2026	Certificate of Mailing for (Ruling on Submitted Matter) of 08/18/2026; Filed by: Clerk
 8/18/2026	Clerks Certificate of Service By Electronic Service; Filed by: Clerk; As to: Monique R. Donavan (Attorney); Jennifer Felten (Attorney); Ryan Levihn-Coon (Plaintiff)
-8/17/2026	Declaration of Plaintiff Ryan Levihn-Coon ISO Notice of Errata re Second Amended Complaint; Filed by: Ryan Levihn-Coon (Plaintiff)
-8/17/2026	Proof of Service (not Summons and Complaint); Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff); As to: Mark Andrew Larinto (Defendant); Tyler Vincent Larinto (Defendant); Scenic Expressions, Inc., a California corporation (Defendant) et al.
 8/17/2026	Notice of Errata re Second Amended Complaint; Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff); As to: Mark Andrew Larinto (Defendant); Tyler Vincent Larinto (Defendant); Scenic Expressions, Inc., a California corporation (Defendant) et al.
+8/17/2026	Proof of Service (not Summons and Complaint); Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff); As to: Mark Andrew Larinto (Defendant); Tyler Vincent Larinto (Defendant); Scenic Expressions, Inc., a California corporation (Defendant) et al.
+8/17/2026	Declaration of Plaintiff Ryan Levihn-Coon ISO Notice of Errata re Second Amended Complaint; Filed by: Ryan Levihn-Coon (Plaintiff)
 8/11/2026	Minute Order (Court Order)
 8/11/2026	Case numbers 24STCV05152, and 24STCV08032 consolidated; case number 24STCV05152 is the lead case.
 7/31/2026	Answer; Filed by: Scenic Expressions, Inc., a California corporation (Defendant); Tyler Vincent Larinto, in his official capacity as manager and employee of Scenic Expressions, Inc. (Defendant); Mark Andrew Larinto, in his official capacity as co-owner, managing partner and employee of Scenic Expressions, Inc. (Defendant); As to: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff)
@@ -894,8 +895,8 @@ REGISTER OF ACTIONS
 4/24/2025	Minute Order (Hearing on Demurrer - with Motion to Strike (CCP 430.10) (CRS...)
 4/24/2025	On the Court's own motion, Hearing on Demurrer - with Motion to Strike (CCP 430.10) (CRS# 2875) scheduled for 04/24/2025 at 08:30 AM in Stanley Mosk Courthouse at Department 36 Held - Continued was rescheduled to 05/20/2025 08:30 AM
 4/24/2025	On the Court's own motion, Case Management Conference scheduled for 04/24/2025 at 08:30 AM in Stanley Mosk Courthouse at Department 36 Held - Continued was rescheduled to 05/20/2025 08:30 AM
-4/17/2025	Reply DEFENDANTS MARK ANDREW LARINTO; TYLER VINCENT LARINTO; SCENIC EXPRESSIONS, INC.S REPLY IN SUPPORT OF MOTION TO STRIKE AMENDED COMPLAINT; Filed by: Mark Andrew Larinto (Defendant); Tyler Vincent Larinto (Defendant); Scenic Expressions, Inc., a California corporation (Defendant)
 4/17/2025	Reply DEFENDANTS MARK ANDREW LARINTO; TYLER VINCENT LARINTO; SCENIC EXPRESSIONS, INC.S REPLY IN SUPPORT OF DEMURRER TO PLAINTIFFS FIRST AMENDED COMPLAINT; Filed by: Mark Andrew Larinto (Defendant); Tyler Vincent Larinto (Defendant); Scenic Expressions, Inc., a California corporation (Defendant)
+4/17/2025	Reply DEFENDANTS MARK ANDREW LARINTO; TYLER VINCENT LARINTO; SCENIC EXPRESSIONS, INC.S REPLY IN SUPPORT OF MOTION TO STRIKE AMENDED COMPLAINT; Filed by: Mark Andrew Larinto (Defendant); Tyler Vincent Larinto (Defendant); Scenic Expressions, Inc., a California corporation (Defendant)
 4/11/2025	Opposition to Defendants' Motion to Strike FAC; Memorandum of Points and Authorities; Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff)
 4/11/2025	Proof of Service (not Summons and Complaint); Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff); As to: Mark Andrew Larinto (Defendant); Tyler Vincent Larinto (Defendant); Scenic Expressions, Inc., a California corporation (Defendant) et al.
 4/11/2025	Declaration of Plaintiff Ryan Levihn-Coon ISO Opposition to Defendants' Demurrer to FAC; Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff)
@@ -920,8 +921,8 @@ REGISTER OF ACTIONS
 11/20/2024	Proof of Service (not Summons and Complaint); Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff); As to: Mark Andrew Larinto (Defendant); Tyler Vincent Larinto (Defendant); Scenic Expressions, Inc., a California corporation (Defendant) et al.
 11/20/2024	Notice of Change of Address or Other Contact Information; Filed by: Lena Giron (Plaintiff)
 11/19/2024	Demurrer - without Motion to Strike; Filed by: Lena Giron (Cross-Defendant); Ryan Levihn-Coon (Cross-Defendant)
-11/18/2024	; Default not entered as to Ryan Levihn-Coon; On the Cross-Complaint filed by Gregory Toshio Doi, Jr. on 09/11/2024
 11/18/2024	; Default not entered as to Lena Giron; On the Cross-Complaint filed by Gregory Toshio Doi, Jr. on 09/11/2024
+11/18/2024	; Default not entered as to Ryan Levihn-Coon; On the Cross-Complaint filed by Gregory Toshio Doi, Jr. on 09/11/2024
 11/18/2024	On the Court's own motion, Hearing on Demurrer - with Motion to Strike (CCP 430.10) (7581) scheduled for 11/19/2024 at 08:30 AM in Stanley Mosk Courthouse at Department 36 Not Held - Rescheduled by Court was rescheduled to 12/05/2024 08:30 AM
 11/18/2024	On the Court's own motion, Case Management Conference scheduled for 11/19/2024 at 08:30 AM in Stanley Mosk Courthouse at Department 36 Not Held - Rescheduled by Court was rescheduled to 12/05/2024 08:30 AM
 11/15/2024	Address for Ryan Levihn-Coon (Plaintiff) updated
@@ -955,8 +956,8 @@ REGISTER OF ACTIONS
 9/3/2024	Proof of Service (not Summons and Complaint); Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff); As to: Mark Andrew Larinto (Defendant); Tyler Vincent Larinto (Defendant); Scenic Expressions, Inc., a California corporation (Defendant) et al.
 9/3/2024	Case Management Statement; Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff)
 8/30/2024	Proof of Personal Service; Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff); As to: Tyler Vincent Larinto (Defendant); Tyler Vincent Larinto, in his official capacity as manager and employee of Scenic Expressions, Inc. (Defendant); Service Date: 08/21/2024; Service Cost: 50.00; Service Cost Waived: Yes
-8/27/2024	Proof of Personal Service; Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff); As to: Mark Andrew Larinto (Defendant); Mark Andrew Larinto, in his official capacity as co-owner, managing partner and employee of Scenic Expressions, Inc. (Defendant); Service Date: 08/20/2024; Service Cost: 50.00; Service Cost Waived: Yes
 8/27/2024	Proof of Personal Service; Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff); As to: Scenic Expressions, Inc., a California corporation (Defendant); Service Date: 08/20/2024; Service Cost: 50.00; Service Cost Waived: Yes
+8/27/2024	Proof of Personal Service; Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff); As to: Mark Andrew Larinto (Defendant); Mark Andrew Larinto, in his official capacity as co-owner, managing partner and employee of Scenic Expressions, Inc. (Defendant); Service Date: 08/20/2024; Service Cost: 50.00; Service Cost Waived: Yes
 8/20/2024	Consent to Electronic Service and Notice of Electronic Service Address; Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff)
 8/16/2024	Updated -- Notice of Related Case (Lowest # case 22STCV23266 pending in D-61) (24STCV08032 D-51): Name Extension changed from (Lowest # case 22STCV23266 pending in D-61) to (Lowest # case 22STCV23266 pending in D-61) (24STCV08032 D-51)
 8/16/2024	Case numbers 24STCV08032, 24STCV05152 are related; case number 24STCV05152 is the lead case.
@@ -972,9 +973,9 @@ REGISTER OF ACTIONS
 8/5/2024	Minute Order (Case Management Conference; Order to Show Cause Re: Status of...)
 8/5/2024	On the Court's own motion, Case Management Conference scheduled for 08/05/2024 at 08:30 AM in Stanley Mosk Courthouse at Department 36 Not Held - Continued - Court's Motion was rescheduled to 09/04/2024 08:30 AM
 8/5/2024	On the Court's own motion, Order to Show Cause Re: Status of Related Case scheduled for 08/05/2024 at 08:30 AM in Stanley Mosk Courthouse at Department 36 Not Held - Continued - Court's Motion was rescheduled to 09/04/2024 08:30 AM
+8/2/2024	Notice of Related Case; Filed by: Ryan Levihn-Coon (Plaintiff)
 8/2/2024	Declaration in Support of Case Management Conference Scheduled for August 5th, 2024; Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff)
 8/2/2024	Case Management Statement; Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff)
-8/2/2024	Notice of Related Case; Filed by: Ryan Levihn-Coon (Plaintiff)
 7/2/2024	Order to Show Cause Re: Status of Related Case scheduled for 08/05/2024 at 08:30 AM in Stanley Mosk Courthouse at Department 36
 7/2/2024	Case Management Conference scheduled for 08/05/2024 at 08:30 AM in Stanley Mosk Courthouse at Department 36
 7/2/2024	Certificate of Mailing for (Court Order Re: Continuance) of 07/02/2024; Filed by: Clerk
@@ -993,14 +994,14 @@ REGISTER OF ACTIONS
 3/25/2024	Notice of Related Case; Filed by: Ryan Levihn-Coon (Plaintiff)
 3/7/2024	Updated -- Order on Court Fee Waiver (Superior Court): Status Date changed from 03/06/2024 to 03/07/2024 ; Status changed from TP to Signed and Filed
 3/6/2024	Order on Court Fee Waiver (Superior Court); TP by:
-3/1/2024	Updated -- Order on Court Fee Waiver (Superior Court): Status Date changed from 03/01/2024 to 03/01/2024
-3/1/2024	Updated -- Order on Court Fee Waiver (Superior Court): Status Date changed from 03/01/2024 to 03/01/2024
-3/1/2024	Case assigned to Hon. Wendy Chang in Department 36 Stanley Mosk Courthouse
 3/1/2024	Order on Court Fee Waiver (Superior Court); Signed and Filed by: Clerk; As to: Ryan Levihn-Coon (Plaintiff)
 3/1/2024	Order on Court Fee Waiver (Superior Court); Signed and Filed by: Clerk; As to: Lena Giron (Plaintiff)
+3/1/2024	Case assigned to Hon. Wendy Chang in Department 36 Stanley Mosk Courthouse
 3/1/2024	Summons on Complaint; Issued and Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff); As to: Mark Andrew Larinto (Defendant); Tyler Vincent Larinto (Defendant); Scenic Expressions, Inc., a California corporation (Defendant) et al.
 3/1/2024	Notice of Case Management Conference; Filed by: Clerk
 3/1/2024	Case Management Conference scheduled for 07/01/2024 at 08:30 AM in Stanley Mosk Courthouse at Department 36
+3/1/2024	Updated -- Order on Court Fee Waiver (Superior Court): Status Date changed from 03/01/2024 to 03/01/2024
+3/1/2024	Updated -- Order on Court Fee Waiver (Superior Court): Status Date changed from 03/01/2024 to 03/01/2024
 2/29/2024	Notice of Case Assignment - Unlimited Civil Case; Filed by: Clerk
 2/29/2024	Alternate Dispute Resolution Packet; Filed by: Clerk
 2/29/2024	Civil Case Cover Sheet; Filed by: Ryan Levihn-Coon (Plaintiff); Lena Giron (Plaintiff); As to: Mark Andrew Larinto (Defendant); Tyler Vincent Larinto (Defendant); Scenic Expressions, Inc., a California corporation (Defendant) et al.
