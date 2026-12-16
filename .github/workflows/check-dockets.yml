@@ -21,16 +21,25 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install Playwright
+      - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install playwright
-          playwright install chromium --with-deps
+          pip install -r requirements.txt
 
+      - name: Run parser tests
+        run: python -m unittest discover -s tests
+
+      # Exits 1 if any case could not be read; the report is still written
+      # with a WARNING for that case, and is still emailed and committed.
+      # The old report is removed first so a crash never re-sends it.
       - name: Run docket checker
-        run: python check_dockets.py
+        id: check
+        run: |
+          rm -f docket_report.md
+          python check_dockets.py
 
       - name: Email report
+        if: always() && hashFiles('docket_report.md') != ''
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: smtp.gmail.com
@@ -38,15 +47,16 @@ jobs:
           secure: true
           username: ${{ secrets.MAIL_USERNAME }}
           password: ${{ secrets.MAIL_PASSWORD }}
-          subject: "LASC Docket Report"
+          subject: "LASC Docket Report${{ steps.check.outcome == 'failure' && ' - WARNING: some cases could not be read' || '' }}"
           to: ${{ secrets.MAIL_USERNAME }}
           from: LASC Docket Bot
           body: file://docket_report.md
 
       - name: Commit report
+        if: always() && hashFiles('docket_report.md') != ''
         run: |
           git config user.name "Docket Bot"
           git config user.email "actions@github.com"
-          git add docket_report.md
+          git add docket_report.md docket_snapshot.json
           git commit -m "Docket report $(date -u +'%Y-%m-%d %H:%M UTC')" || echo "No changes to commit"
           git push
