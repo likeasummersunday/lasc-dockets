@@ -1,6 +1,6 @@
 # LASC Active Case Docket Report
 
-**Generated:** Wednesday, December 16, 2026 at 11:53 AM CST
+**Generated:** Wednesday, December 16, 2026 at 02:49 PM CST
 
 **Ryan Levihn-Coon - Pro Per Plaintiff**
 
@@ -12,7 +12,7 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Doi Case — 24STCV08032
 
-*Read from LASC at 11:53 AM CST.*
+*Read from LASC at 02:49 PM CST.*
 
 ### Changes since last report
 
@@ -562,12 +562,11 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Scenic Case — 24STCV05152
 
-*Read from LASC at 11:53 AM CST.*
+*Read from LASC at 02:49 PM CST.*
 
 ### Changes since last report
 
-- **New ROA entry:** 12/15/2026 | Updated -- Motion to Compel Further Discovery Responses (CRS# 8973): Name Extension: (CRS# 8973)
-- **New ROA entry:** 12/15/2026 | Updated -- Motion to Compel Further Discovery Responses (CRS# 6145): Name Extension: (CRS# 6145)
+- No new Register of Actions entries; future hearings unchanged.
 
 ### Case Information
 
@@ -1078,7 +1077,7 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Jan's Towing Case — 24STCV10654
 
-*Read from LASC at 11:53 AM CST.*
+*Read from LASC at 02:49 PM CST.*
 
 ### Changes since last report
 
@@ -1427,8 +1426,8 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 - 2/27/2025 08:30 AM — Department 30 — Hearing on Motion to Compel Discovery (not "Further Discovery") — Not Held - Clerical Error
 - 2/27/2025 08:30 AM — Department 30 — Status Conference — Held - Continued
 - 2/24/2025 08:30 AM — Department 30 — Case Management Conference — Not Held - Clerical Error
-- 2/24/2025 08:30 AM — Department 30 — Hearing on Motion to Compel Discovery (not "Further Discovery") — Not Held - Advanced and Continued - by Court
 - 2/24/2025 08:30 AM — Department 30 — Hearing on Motion to Compel Discovery (not "Further Discovery") — Held - Motion Granted
+- 2/24/2025 08:30 AM — Department 30 — Hearing on Motion to Compel Discovery (not "Further Discovery") — Not Held - Advanced and Continued - by Court
 - 2/3/2025 08:30 AM — Department 30 — Hearing on Motion to Compel Discovery (not "Further Discovery") — Not Held - Vacated by Court
 - 12/10/2024 09:00 AM — Department 30 — Case Management Conference — Not Held - Clerical Error
 - 12/10/2024 09:00 AM — Department 30 — Order to Show Cause Re: — Not Held - Clerical Error
@@ -1596,7 +1595,7 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Tesoro Case — 25STCV06166
 
-*Read from LASC at 11:53 AM CST.*
+*Read from LASC at 02:49 PM CST.*
 
 ### Changes since last report
 
