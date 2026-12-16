@@ -1,12 +1,35 @@
 """
-LASC Docket Checker — Cloud version (with readability cleanup)
-Official entry URL sets up the session; handles main page or sub-frame;
-strips navigation menus and boilerplate while preserving all substantive rows.
+LASC Docket Checker
+
+Looks up each case on the LASC civil Case Summary page and writes
+docket_report.md. The court moved the lookup in December 2026 from the old
+"Civil Case Access" page (an iframe form) to:
+
+    https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
+
+The new page is a plain HTML form (case number + anti-forgery token), so no
+browser is needed: GET the form, POST the case number, parse the result.
+
+The report lists, for each case: new Register of Actions entries and changed
+future hearings since the last run (from docket_snapshot.json), then the full
+case information, future hearings, register of actions, past proceedings,
+documents filed and parties.
+
+Exit status is 1 if any case could not be read, so the workflow run shows as
+failed; the report is still written (with a WARNING block for that case) and
+that case's previous snapshot is kept.
 """
 
-import asyncio
-from datetime import datetime, timezone, timedelta
-from playwright.async_api import async_playwright, TimeoutError as PlaywrightTimeoutError
+import json
+import os
+import re
+import sys
+import time
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+import requests
+from bs4 import BeautifulSoup
 
 CASES = [
     {"number": "24STCV08032", "name": "Doi Case"},
@@ -15,138 +38,294 @@ CASES = [
     {"number": "25STCV06166", "name": "Tesoro Case"},
 ]
 
-ENTRY_URL = ("https://www.lacourt.ca.gov/pages/lp/access-a-case/"
-             "tp/find-case-information/cp/os-civil-case-access")
-CENTRAL = timezone(timedelta(hours=-5))
+SEARCH_URL = os.environ.get(
+    "LASC_CASE_SUMMARY_URL",
+    "https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil",
+)
+USER_AGENT = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+              "AppleWebKit/537.36 (KHTML, like Gecko) "
+              "Chrome/131.0.0.0 Safari/537.36")
+CENTRAL = ZoneInfo("America/Chicago")
+REPORT_PATH = "docket_report.md"
+SNAPSHOT_PATH = "docket_snapshot.json"
+ATTEMPTS = 3
 
-SKIP = [
-    "google", "translate", "disclaimer", "official language",
-    "copyright", "privacy statement", "loading, please wait",
-    "language access", "espanol", "espa\u00f1ol", "ti\u1ebfng vi\u1ec7t",
-    "\ud55c\uad6d\uc5b4", "\u4e2d\u6587", "\u0570\u0561\u0575\u0565\u0580\u0565\u0576",
-    "attorney portal", "select a courthouse", "landlord tenant",
-    "limited jurisdiction", "general jurisdiction", "this site includes",
-    "view important information", "does not constitute", "is being provided",
-    "not liable", "case-by-case", "you may also use", "click here to access",
-    "if this link fails",
+# Anchor names on the result page, in the order they are reported.
+SECTIONS = [
+    ("CaseInformation", "Case Information"),
+    ("FutureHearings", "Future Hearings"),
+    ("RegisterOfAction", "Register of Actions"),
+    ("PastProceedings", "Past Proceedings"),
+    ("DocumentsFiled", "Documents Filed"),
+    ("Parties", "Party Information"),
 ]
 
 
-async def find_form_frame(page):
-    for _ in range(8):
-        for fr in page.frames:
-            try:
-                if await fr.query_selector("#txtCaseNumber"):
-                    return fr
-            except Exception:
-                continue
-        await page.wait_for_timeout(2000)
-    return None
+class LookupError_(Exception):
+    """The court site answered, but not with a case summary."""
 
 
-async def longest_frame_text(page):
-    best = ""
-    for fr in page.frames:
-        try:
-            t = await fr.evaluate("() => document.body.innerText")
-            if t and len(t) > len(best):
-                best = t
-        except Exception:
-            continue
-    return best
+def norm(text):
+    return re.sub(r"\s+", " ", text or "").strip()
 
 
-def clean(text):
-    out = []
-    for raw in text.split("\n"):
-        l = raw.strip()
-        if not l or len(l) < 3:
-            continue
-        low = l.lower()
-        if low == "english":
-            continue
-        # drop the repeated pipe-delimited navigation menu lines
-        if l.count("|") >= 3:
-            continue
-        if any(p in low for p in SKIP):
-            continue
-        out.append(l)
+def page_excerpt(soup, limit=800):
+    for tag in soup(["script", "style"]):
+        tag.decompose()
+    return norm(soup.get_text(" "))[:limit]
+
+
+# ---------------------------------------------------------------- fetching
+
+def fetch_case_html(session, case_number):
+    """GET the search form, POST the case number, return the result HTML."""
+    r = session.get(SEARCH_URL, timeout=60)
+    r.raise_for_status()
+    form_page = BeautifulSoup(r.text, "html.parser")
+    token = form_page.find("input", {"name": "__RequestVerificationToken"})
+    if form_page.find("input", {"name": "txtCaseNumber"}) is None or token is None:
+        raise LookupError_(
+            "Search form not found at " + SEARCH_URL +
+            " (the page may have moved again). Page text: " +
+            page_excerpt(form_page))
+    data = {
+        "txtCaseNumber": case_number,
+        "ddlCourthouse": "",
+        "action": "Search",
+        "__RequestVerificationToken": token.get("value", ""),
+    }
+    r = session.post(SEARCH_URL, data=data, timeout=90,
+                     headers={"Referer": SEARCH_URL})
+    r.raise_for_status()
+    return r.text
+
+
+# ----------------------------------------------------------------- parsing
+
+def split_sections(html):
+    """Map anchor name -> HTML between that anchor and the next one."""
+    marks = [(m.start(), m.group(1)) for m in
+             re.finditer(r'<a\s+name="([A-Za-z]+)"\s*>\s*</a>', html)]
+    out = {}
+    for i, (pos, name) in enumerate(marks):
+        end = marks[i + 1][0] if i + 1 < len(marks) else len(html)
+        out[name] = html[pos:end]
     return out
 
 
-async def scrape_case(page, case_number, case_name):
-    print(f"Checking {case_name} ({case_number})...")
-    out = [f"## {case_name} \u2014 {case_number}\n"]
+def section_tables(section_html):
+    """Each dataTable in the section, as rows of non-empty cell texts."""
+    soup = BeautifulSoup(section_html, "html.parser")
+    tables = []
+    for table in soup.find_all("table", class_="dataTable"):
+        rows = []
+        for tr in table.find_all("tr"):
+            cells = [norm(td.get_text(" ")) for td in tr.find_all("td")]
+            cells = [c for c in cells if c]
+            if cells:
+                rows.append(cells)
+        tables.append(rows)
+    return tables
+
+
+def table_rows(section_html):
+    """Rows of the section's first dataTable."""
+    tables = section_tables(section_html)
+    return tables[0] if tables else []
+
+
+def parse_case(html, case_number):
+    """Parse a Case Summary result page into a dict of sections."""
+    sections = split_sections(html)
+    if "CaseInformation" not in sections:
+        soup = BeautifulSoup(html, "html.parser")
+        text = page_excerpt(soup)
+        if "no match found" in text.lower():
+            raise LookupError_(f"LASC says: No match found for {case_number}.")
+        raise LookupError_("No case summary in the response. Page text: " + text)
+
+    info_tables = section_tables(sections["CaseInformation"])
+    info = {}
+    for cells in (info_tables[0] if info_tables else []):
+        if len(cells) >= 2:
+            info[cells[0].rstrip(":").strip()] = " ".join(cells[1:])
+    shown = info.get("CASE INFORMATION", "")
+    if shown.upper() != case_number.upper():
+        raise LookupError_(
+            f"Result page is for case '{shown}', not {case_number}.")
+
+    # A second table, when present, lists related and consolidated cases
+    # (e.g. "Consolidation | 24STCV08032 | 8/11/2026").
+    parsed = {"info": info,
+              "related": [r for t in info_tables[1:] for r in t]}
+    for anchor, _title in SECTIONS[1:]:
+        parsed[anchor] = table_rows(sections.get(anchor, ""))
+    return parsed
+
+
+# ------------------------------------------------------------- snapshot diff
+
+def row_key(cells):
+    return " | ".join(cells)
+
+
+def diff_against(previous, current):
+    """New ROA rows, and hearings added/dropped, versus the last snapshot."""
+    if not previous:
+        return None
+    old_roa = list(previous.get("RegisterOfAction", []))
+    new_rows = []
+    for key in (row_key(c) for c in current["RegisterOfAction"]):
+        if key in old_roa:
+            old_roa.remove(key)
+        else:
+            new_rows.append(key)
+    old_fh = set(previous.get("FutureHearings", []))
+    cur_fh = [row_key(c) for c in current["FutureHearings"]]
+    return {
+        "roa": new_rows,
+        "hearings_added": [h for h in cur_fh if h not in old_fh],
+        "hearings_dropped": [h for h in previous.get("FutureHearings", [])
+                             if h not in set(cur_fh)],
+    }
+
+
+def snapshot_of(parsed):
+    return {
+        "RegisterOfAction": [row_key(c) for c in parsed["RegisterOfAction"]],
+        "FutureHearings": [row_key(c) for c in parsed["FutureHearings"]],
+    }
+
+
+def load_snapshot():
     try:
-        await page.goto(ENTRY_URL, wait_until="networkidle", timeout=60000)
-        await page.wait_for_timeout(5000)
+        with open(SNAPSHOT_PATH, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
 
-        frame = await find_form_frame(page)
-        if frame is None:
-            body = await longest_frame_text(page)
-            out.append("> WARNING: Could not find the case-number field. First 800 chars:\n")
-            out.append("```\n" + body[:800] + "\n```\n")
-            return "\n".join(out)
 
-        await frame.fill("#txtCaseNumber", case_number)
-        await page.wait_for_timeout(800)
+# --------------------------------------------------------------- rendering
 
-        btn = await frame.query_selector("#submit1")
-        if btn:
-            await btn.click()
-        else:
-            await frame.press("#txtCaseNumber", "Enter")
+def render_case(case, parsed, diff, checked_at):
+    num, name = case["number"], case["name"]
+    out = [f"## {name} — {num}\n"]
+    info = parsed["info"]
+    out.append(f"*Read from LASC at {checked_at}.*\n")
 
-        await page.wait_for_timeout(7000)
-        text = await longest_frame_text(page)
+    out.append("### Changes since last report\n")
+    if diff is None:
+        out.append("- (No earlier snapshot for this case; everything below "
+                   "is the baseline.)\n")
+    elif not (diff["roa"] or diff["hearings_added"] or diff["hearings_dropped"]):
+        out.append("- No new Register of Actions entries; future hearings "
+                   "unchanged.\n")
+    else:
+        for h in diff["hearings_added"]:
+            out.append(f"- **Hearing added:** {h}")
+        for h in diff["hearings_dropped"]:
+            out.append(f"- **Hearing no longer listed:** {h}")
+        for r in diff["roa"]:
+            out.append(f"- **New ROA entry:** {r}")
+        out.append("")
 
-        if "an exception occurred" in text.lower():
-            out.append("> WARNING: LASC returned 'An exception occurred'. First 800 chars:\n")
-            out.append("```\n" + text[:800] + "\n```\n")
-        else:
-            filtered = clean(text)
-            if filtered:
-                out.append("```")
-                out.extend(filtered)
-                out.append("```\n")
-            else:
-                out.append("> WARNING: No readable case data. First 800 chars:\n")
-                out.append("```\n" + text[:800] + "\n```\n")
-    except Exception as e:
-        out.append(f"> ERROR: {e}\n")
+    out.append("### Case Information\n")
+    for k, v in info.items():
+        label = "Case Number" if k == "CASE INFORMATION" else k
+        out.append(f"- **{label}:** {v}")
+    for cells in parsed["related"]:
+        out.append(f"- **{cells[0]}:** " + " \u2014 ".join(cells[1:]))
+    out.append("")
+
+    for anchor, title in SECTIONS[1:]:
+        rows = parsed[anchor]
+        out.append(f"### {title} ({len(rows)})\n")
+        if not rows:
+            out.append("- None listed.\n")
+            continue
+        for cells in rows:
+            out.append("- " + " — ".join(cells))
+        out.append("")
     return "\n".join(out)
 
 
-async def main():
+def render_failure(case, message):
+    return (f"## {case['name']} — {case['number']}\n\n"
+            f"> WARNING: Could not read this case from LASC. {message}\n"
+            f"> Check it by hand at {SEARCH_URL}\n")
+
+
+# -------------------------------------------------------------------- main
+
+def check_case(case):
+    """Return the parsed case, retrying network and page errors."""
+    last = None
+    for attempt in range(1, ATTEMPTS + 1):
+        session = requests.Session()
+        session.headers.update({"User-Agent": USER_AGENT})
+        try:
+            html = fetch_case_html(session, case["number"])
+            return parse_case(html, case["number"])
+        except LookupError_ as e:
+            last = str(e)
+            if "No match found" in last:
+                break
+        except requests.RequestException as e:
+            last = f"{type(e).__name__}: {e}"
+        if attempt < ATTEMPTS:
+            time.sleep(10 * attempt)
+    raise LookupError_(last)
+
+
+def main():
     now = datetime.now(CENTRAL)
+    stamp = now.strftime("%A, %B %d, %Y at %I:%M %p %Z")
     report = [
         "# LASC Active Case Docket Report",
-        f"\n**Generated:** {now.strftime('%A, %B %d, %Y at %I:%M %p')} (Central, approx)",
+        f"\n**Generated:** {stamp}",
         "\n**Ryan Levihn-Coon - Pro Per Plaintiff**\n",
-        "> Always verify dates against the official record. Automated scrape; may contain errors.\n",
+        "> Always verify dates against the official record. Automated read of "
+        "the LASC Case Summary page; it is not the official record and may "
+        "contain errors.\n",
+        f"Source: {SEARCH_URL}\n",
         "---\n",
     ]
 
-    async with async_playwright() as p:
-        browser = await p.chromium.launch(headless=True)
-        ctx = await browser.new_context(
-            viewport={"width": 1280, "height": 900},
-            user_agent=("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                        "AppleWebKit/537.36 (KHTML, like Gecko) "
-                        "Chrome/124.0.0.0 Safari/537.36"),
-        )
-        await ctx.add_init_script(
-            "Object.defineProperty(navigator,'webdriver',{get:()=>undefined});")
-        page = await ctx.new_page()
-        for case in CASES:
-            report.append(await scrape_case(page, case["number"], case["name"]))
-            report.append("---\n")
-        await browser.close()
+    previous = load_snapshot()
+    snapshot = dict(previous)
+    failures = []
 
-    with open("docket_report.md", "w", encoding="utf-8") as f:
+    for case in CASES:
+        num = case["number"]
+        print(f"Checking {case['name']} ({num})...")
+        try:
+            parsed = check_case(case)
+        except LookupError_ as e:
+            print(f"  FAILED: {e}")
+            failures.append(num)
+            report.append(render_failure(case, str(e)))
+        else:
+            checked = datetime.now(CENTRAL).strftime("%I:%M %p %Z")
+            diff = diff_against(previous.get(num), parsed)
+            report.append(render_case(case, parsed, diff, checked))
+            snapshot[num] = snapshot_of(parsed)
+            print(f"  ok: {len(parsed['RegisterOfAction'])} ROA entries, "
+                  f"{len(parsed['FutureHearings'])} future hearings")
+        report.append("---\n")
+
+    if failures:
+        report.insert(5, "> **WARNING: these cases could not be read: "
+                         + ", ".join(failures) + ".**\n")
+
+    with open(REPORT_PATH, "w", encoding="utf-8") as f:
         f.write("\n".join(report))
-    print("Report written to docket_report.md")
+    snapshot["_updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    with open(SNAPSHOT_PATH, "w", encoding="utf-8") as f:
+        json.dump(snapshot, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    print(f"Report written to {REPORT_PATH}")
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    sys.exit(main())
