@@ -36,6 +36,7 @@ CASES = [
     {"number": "24STCV05152", "name": "Scenic Case"},
     {"number": "24STCV10654", "name": "Jan's Towing Case"},
     {"number": "25STCV06166", "name": "Tesoro Case"},
+    {"number": "26STCV31237", "name": "Giron v. Interinsurance Case"},
 ]
 
 SEARCH_URL = os.environ.get(
