@@ -50,6 +50,13 @@ CENTRAL = ZoneInfo("America/Chicago")
 REPORT_PATH = "docket_report.md"
 SNAPSHOT_PATH = "docket_snapshot.json"
 ATTEMPTS = 3
+# When LASC is unreachable for a few minutes (12/17/2026: every case timed
+# out), the per-case retries above end within a minute. Cases that still
+# fail get more rounds after these waits, in seconds, before the report is
+# written with a WARNING.
+RETRY_ROUND_WAITS = tuple(
+    int(x) for x in os.environ.get("LASC_RETRY_ROUND_WAITS", "300,900").split(",")
+    if x.strip())
 
 # Anchor names on the result page, in the order they are reported.
 SECTIONS = [
@@ -296,22 +303,45 @@ def main():
     snapshot = dict(previous)
     failures = []
 
+    results = {}
+    errors = {}
+    pending = list(CASES)
+    for round_no, wait in enumerate((0,) + RETRY_ROUND_WAITS):
+        if not pending:
+            break
+        if wait:
+            print(f"Waiting {wait} s before retry round {round_no} for "
+                  + ", ".join(c["number"] for c in pending) + "...")
+            time.sleep(wait)
+        still = []
+        for case in pending:
+            num = case["number"]
+            print(f"Checking {case['name']} ({num})...")
+            try:
+                results[num] = (check_case(case),
+                                datetime.now(CENTRAL).strftime("%I:%M %p %Z"))
+            except LookupError_ as e:
+                print(f"  FAILED: {e}")
+                errors[num] = str(e)
+                if "No match found" not in str(e):
+                    still.append(case)
+            else:
+                errors.pop(num, None)
+                print(f"  ok: {len(results[num][0]['RegisterOfAction'])} ROA "
+                      f"entries, {len(results[num][0]['FutureHearings'])} "
+                      f"future hearings")
+        pending = still
+
     for case in CASES:
         num = case["number"]
-        print(f"Checking {case['name']} ({num})...")
-        try:
-            parsed = check_case(case)
-        except LookupError_ as e:
-            print(f"  FAILED: {e}")
-            failures.append(num)
-            report.append(render_failure(case, str(e)))
-        else:
-            checked = datetime.now(CENTRAL).strftime("%I:%M %p %Z")
+        if num in results:
+            parsed, checked = results[num]
             diff = diff_against(previous.get(num), parsed)
             report.append(render_case(case, parsed, diff, checked))
             snapshot[num] = snapshot_of(parsed)
-            print(f"  ok: {len(parsed['RegisterOfAction'])} ROA entries, "
-                  f"{len(parsed['FutureHearings'])} future hearings")
+        else:
+            failures.append(num)
+            report.append(render_failure(case, errors[num]))
         report.append("---\n")
 
     if failures:
