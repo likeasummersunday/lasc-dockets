@@ -1,6 +1,6 @@
 # LASC Active Case Docket Report
 
-**Generated:** Friday, December 18, 2026 at 11:06 AM CST
+**Generated:** Friday, December 18, 2026 at 11:27 AM CST
 
 **Ryan Levihn-Coon - Pro Per Plaintiff**
 
@@ -12,7 +12,7 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Doi Case — 24STCV08032
 
-*Read from LASC at 11:06 AM CST.*
+*Read from LASC at 11:27 AM CST.*
 
 ### Changes since last report
 
@@ -562,13 +562,11 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Scenic Case — 24STCV05152
 
-*Read from LASC at 11:06 AM CST.*
+*Read from LASC at 11:27 AM CST.*
 
 ### Changes since last report
 
-- **New ROA entry:** 12/15/2026 | Updated -- Motion to Compel Further Discovery Responses (CRS# 6119): Name Extension: (CRS# 6119)
-- **New ROA entry:** 12/11/2026 | Notice of Meet-and-Confer Conference (MCC) Set by Department 410 for January 19, 2027, re Defendant Gregory Toshio Doi, Jr.'s Responses to Set One Discovery; Filed by: Ryan Levihn-Coon (Plaintiff); As to: Gregory Toshio Doi, Jr. (Defendant)
-- **New ROA entry:** 12/11/2026 | Proof of Service (not Summons and Complaint); Filed by: Ryan Levihn-Coon (Plaintiff); As to: Gregory Toshio Doi, Jr. (Defendant)
+- No new Register of Actions entries; future hearings unchanged.
 
 ### Case Information
 
@@ -1083,7 +1081,7 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Jan's Towing Case — 24STCV10654
 
-*Read from LASC at 11:06 AM CST.*
+*Read from LASC at 11:27 AM CST.*
 
 ### Changes since last report
 
@@ -1432,8 +1430,8 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 - 2/27/2025 08:30 AM — Department 30 — Hearing on Motion to Compel Discovery (not "Further Discovery") — Not Held - Clerical Error
 - 2/27/2025 08:30 AM — Department 30 — Status Conference — Held - Continued
 - 2/24/2025 08:30 AM — Department 30 — Case Management Conference — Not Held - Clerical Error
-- 2/24/2025 08:30 AM — Department 30 — Hearing on Motion to Compel Discovery (not "Further Discovery") — Not Held - Advanced and Continued - by Court
 - 2/24/2025 08:30 AM — Department 30 — Hearing on Motion to Compel Discovery (not "Further Discovery") — Held - Motion Granted
+- 2/24/2025 08:30 AM — Department 30 — Hearing on Motion to Compel Discovery (not "Further Discovery") — Not Held - Advanced and Continued - by Court
 - 2/3/2025 08:30 AM — Department 30 — Hearing on Motion to Compel Discovery (not "Further Discovery") — Not Held - Vacated by Court
 - 12/10/2024 09:00 AM — Department 30 — Case Management Conference — Not Held - Clerical Error
 - 12/10/2024 09:00 AM — Department 30 — Order to Show Cause Re: — Not Held - Clerical Error
@@ -1601,11 +1599,11 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Tesoro Case — 25STCV06166
 
-*Read from LASC at 11:06 AM CST.*
+*Read from LASC at 11:27 AM CST.*
 
 ### Changes since last report
 
-- **New ROA entry:** 12/16/2026 | Declaration of Demurring Party in Support of Automatic Extension; Filed by: FPI Management, Inc. (Defendant)
+- No new Register of Actions entries; future hearings unchanged.
 
 ### Case Information
 
@@ -1756,11 +1754,11 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Giron v. Interinsurance Case — 26STCV31237
 
-*Read from LASC at 11:06 AM CST.*
+*Read from LASC at 11:27 AM CST.*
 
 ### Changes since last report
 
-- (No earlier snapshot for this case; everything below is the baseline.)
+- No new Register of Actions entries; future hearings unchanged.
 
 ### Case Information
 
