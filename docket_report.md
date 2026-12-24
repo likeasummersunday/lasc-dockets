@@ -1,6 +1,6 @@
 # LASC Active Case Docket Report
 
-**Generated:** Wednesday, December 23, 2026 at 12:43 PM CST
+**Generated:** Thursday, December 24, 2026 at 12:21 PM CST
 
 **Ryan Levihn-Coon - Pro Per Plaintiff**
 
@@ -14,35 +14,35 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Doi Case — 24STCV08032
 
-> WARNING: Could not read this case from LASC. ConnectTimeout: HTTPSConnectionPool(host='www.lacourt.ca.gov', port=443): Max retries exceeded with url: /casesummary/v2web3/?casetype=civil (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.lacourt.ca.gov', port=443) at 0x7f82a9273530>, 'Connection to www.lacourt.ca.gov timed out. (connect timeout=60)'))
+> WARNING: Could not read this case from LASC. HTTPError: 503 Server Error: Service Unavailable for url: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 > Check it by hand at https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ---
 
 ## Scenic Case — 24STCV05152
 
-> WARNING: Could not read this case from LASC. ConnectTimeout: HTTPSConnectionPool(host='www.lacourt.ca.gov', port=443): Max retries exceeded with url: /casesummary/v2web3/?casetype=civil (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.lacourt.ca.gov', port=443) at 0x7f82a9d0edb0>, 'Connection to www.lacourt.ca.gov timed out. (connect timeout=60)'))
+> WARNING: Could not read this case from LASC. HTTPError: 503 Server Error: Service Unavailable for url: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 > Check it by hand at https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ---
 
 ## Jan's Towing Case — 24STCV10654
 
-> WARNING: Could not read this case from LASC. ConnectTimeout: HTTPSConnectionPool(host='www.lacourt.ca.gov', port=443): Max retries exceeded with url: /casesummary/v2web3/?casetype=civil (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.lacourt.ca.gov', port=443) at 0x7f82a92722d0>, 'Connection to www.lacourt.ca.gov timed out. (connect timeout=60)'))
+> WARNING: Could not read this case from LASC. HTTPError: 503 Server Error: Service Unavailable for url: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 > Check it by hand at https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ---
 
 ## Tesoro Case — 25STCV06166
 
-> WARNING: Could not read this case from LASC. ConnectTimeout: HTTPSConnectionPool(host='www.lacourt.ca.gov', port=443): Max retries exceeded with url: /casesummary/v2web3/?casetype=civil (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.lacourt.ca.gov', port=443) at 0x7f82a92cd970>, 'Connection to www.lacourt.ca.gov timed out. (connect timeout=60)'))
+> WARNING: Could not read this case from LASC. HTTPError: 503 Server Error: Service Unavailable for url: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 > Check it by hand at https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ---
 
 ## Giron v. Interinsurance Case — 26STCV31237
 
-> WARNING: Could not read this case from LASC. ConnectTimeout: HTTPSConnectionPool(host='www.lacourt.ca.gov', port=443): Max retries exceeded with url: /casesummary/v2web3/?casetype=civil (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.lacourt.ca.gov', port=443) at 0x7f82a92738f0>, 'Connection to www.lacourt.ca.gov timed out. (connect timeout=60)'))
+> WARNING: Could not read this case from LASC. HTTPError: 503 Server Error: Service Unavailable for url: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 > Check it by hand at https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ---
