@@ -1,6 +1,6 @@
 # LASC Active Case Docket Report
 
-**Generated:** Tuesday, December 29, 2026 at 01:39 PM CST
+**Generated:** Wednesday, December 30, 2026 at 01:06 PM CST
 
 **Ryan Levihn-Coon - Pro Per Plaintiff**
 
@@ -12,7 +12,7 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Doi Case — 24STCV08032
 
-*Read from LASC at 01:39 PM CST.*
+*Read from LASC at 01:06 PM CST.*
 
 ### Changes since last report
 
@@ -562,7 +562,7 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Scenic Case — 24STCV05152
 
-*Read from LASC at 01:39 PM CST.*
+*Read from LASC at 01:06 PM CST.*
 
 ### Changes since last report
 
@@ -574,7 +574,7 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 - **Case Title:** RYAN LEVIHN-COON, ET AL. VS MARK ANDREW LARINTO, ET AL.
 - **Filing Courthouse:** Stanley Mosk Courthouse
 - **Filing Date:** 2/29/2024
-- **Case Type:** Other Personal Injury/Property Damage/Wrongful Death (General Jurisdiction)
+- **Case Type:** Personal Injury/Property Damage/Wrongful Death (not otherwise specified) (General Jurisdiction)
 - **Status:** Pending
 - **Related:** 24STCV08032 — 8/16/2024
 - **Consolidation:** 24STCV08032 — 8/11/2026
@@ -1081,7 +1081,7 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Jan's Towing Case — 24STCV10654
 
-*Read from LASC at 01:39 PM CST.*
+*Read from LASC at 01:06 PM CST.*
 
 ### Changes since last report
 
@@ -1599,7 +1599,7 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Tesoro Case — 25STCV06166
 
-*Read from LASC at 01:40 PM CST.*
+*Read from LASC at 01:06 PM CST.*
 
 ### Changes since last report
 
@@ -1756,7 +1756,7 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Giron v. Interinsurance Case — 26STCV31237
 
-*Read from LASC at 01:40 PM CST.*
+*Read from LASC at 01:06 PM CST.*
 
 ### Changes since last report
 
