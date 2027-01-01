@@ -1,6 +1,6 @@
 # LASC Active Case Docket Report
 
-**Generated:** Thursday, December 31, 2026 at 01:33 PM CST
+**Generated:** Friday, January 01, 2027 at 01:30 PM CST
 
 **Ryan Levihn-Coon - Pro Per Plaintiff**
 
@@ -12,7 +12,7 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Doi Case — 24STCV08032
 
-*Read from LASC at 01:33 PM CST.*
+*Read from LASC at 01:30 PM CST.*
 
 ### Changes since last report
 
@@ -562,7 +562,7 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Scenic Case — 24STCV05152
 
-*Read from LASC at 01:34 PM CST.*
+*Read from LASC at 01:30 PM CST.*
 
 ### Changes since last report
 
@@ -1081,7 +1081,7 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Jan's Towing Case — 24STCV10654
 
-*Read from LASC at 01:34 PM CST.*
+*Read from LASC at 01:30 PM CST.*
 
 ### Changes since last report
 
@@ -1599,7 +1599,7 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Tesoro Case — 25STCV06166
 
-*Read from LASC at 01:34 PM CST.*
+*Read from LASC at 01:30 PM CST.*
 
 ### Changes since last report
 
@@ -1756,7 +1756,7 @@ Source: https://www.lacourt.ca.gov/casesummary/v2web3/?casetype=civil
 
 ## Giron v. Interinsurance Case — 26STCV31237
 
-*Read from LASC at 01:34 PM CST.*
+*Read from LASC at 01:30 PM CST.*
 
 ### Changes since last report
 
